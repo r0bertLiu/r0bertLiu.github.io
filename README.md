@@ -16,6 +16,16 @@ The implemented features include: Dark mode, Responsive layout, Scroll Navigatio
 github.io static page is hold under gh-page branch. 
 simply run `npm run deploy` to deployment the build. It will automatically published the build on gh-page based on `package.json`
 
+## Adding a separate page
+
+Everything in `public/` is copied as is into the build, so a page at
+`https://r0bertliu.github.io/myproject` is just `public/myproject/index.html`.
+To add another one, copy `public/myproject`, rename the folder and edit it.
+
+- URLs are case sensitive; prefer lowercase folder names.
+- Do not name a folder `static` or `img` (used by the portfolio), or the same as another repo that has GitHub Pages enabled.
+- For local dev, open `http://localhost:3000/myproject/`.
+
 ## React-app instruction
 
 In the project directory, you can run:
