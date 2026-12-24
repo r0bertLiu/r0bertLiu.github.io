@@ -19,12 +19,22 @@ simply run `npm run deploy` to deployment the build. It will automatically publi
 ## Adding a separate page
 
 Everything in `public/` is copied as is into the build, so a page at
-`https://r0bertliu.github.io/myproject` is just `public/myproject/index.html`.
-To add another one, copy `public/myproject`, rename the folder and edit it.
+`https://r0bertliu.github.io/riceey/` is just `public/riceey/index.html`.
+To add another one, make a new folder with an `index.html` in it.
 
 - URLs are case sensitive; prefer lowercase folder names.
 - Do not name a folder `static` or `img` (used by the portfolio), or the same as another repo that has GitHub Pages enabled.
-- For local dev, open `http://localhost:3000/myproject/`.
+- For local dev, open `http://localhost:3000/riceey/`.
+
+### Riceey
+
+`public/riceey/` holds the Riceey app's pages, plain HTML in English and Chinese (switch at the top right, or `?lang=zh`):
+
+- `/riceey/`: product and support page
+- `/riceey/privacy/`: privacy policy. The app links to this exact URL, so don't move it.
+- `/riceey/licenses/`: open source acknowledgements
+
+Screenshots in `assets/screens/` are resized copies of the Riceey repo's framed App Store screenshots.
 
 ## React-app instruction
 
