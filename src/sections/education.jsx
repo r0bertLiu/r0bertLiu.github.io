@@ -1,13 +1,8 @@
-import React from 'react';
 import SectionTemplate from '../components/sectionTemplate';
 
-class Education extends React.Component {
-  renderLeftSection() {
-    return <h1>Education</h1>;
-  }
-
-  renderightSection() {
-    return (
+function Education() {
+  return (
+    <SectionTemplate left={<h1>Education</h1>}>
       <ul>
         <li>
           <h2>University of New South Wales</h2>
@@ -25,14 +20,8 @@ class Education extends React.Component {
           <h3>2012 - 2017</h3>
         </li>
       </ul>
-    );
-  }
-
-  render() {
-    return (
-      <SectionTemplate leftsection={this.renderLeftSection()} rightsection={this.renderightSection()} />
-    );
-  }
+    </SectionTemplate>
+  );
 }
 
 export default Education;

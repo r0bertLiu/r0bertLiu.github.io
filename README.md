@@ -1,20 +1,37 @@
 # r0bertLiu|Portfolio
 
-This project build by React and react-boostrap library which host by github page at https://r0bertliu.github.io/
+My portfolio, live at https://r0bertliu.github.io/
 
-The implemented features include: Dark mode, Responsive layout, Scroll Navigation, Css animated text.
+Built with React 19, react-bootstrap (Bootstrap 5.3) and Vite. Features: dark mode, responsive layout, scroll navigation, CSS animated text.
 
-## quick start
+## Quick start
 
-1. install node
-2. npm install
-3. checkout to dev branch
-4. run `npm start`
+1. Install Node 22.22+, 24.15+ or 26+
+2. Check out the `dev` branch
+3. `npm install`
+4. `npm start`, then open http://localhost:3000
 
-## Github.io instruction
+## Commands
 
-github.io static page is hold under gh-page branch. 
-simply run `npm run deploy` to deployment the build. It will automatically published the build on gh-page based on `package.json`
+- `npm start`: dev server with hot reload
+- `npm test`: Vitest in watch mode (`npm test -- --run` for a single run)
+- `npm run build`: production build into `build/`
+- `npm run preview`: serve `build/` locally to check it before a deploy
+- `npm run deploy`: build, then publish `build/` to `master`
+
+## Branches and deploying
+
+- `dev`: source code (default branch). Feature branches merge into it.
+- `master`: the built site that GitHub Pages serves. Only `npm run deploy` writes to it.
+
+Merge into `dev` first and run `npm run deploy` from `dev`. Each deploy replaces the whole site, so deploying from an out-of-date branch removes pages.
+
+## Code layout
+
+- `index.html`: page template, meta tags, web fonts and Font Awesome
+- `src/sections/`: one component per section; experience and project entries are arrays at the top of their files
+- `src/useTheme.js`: dark mode. It sets `data-bs-theme` on `<html>` and remembers the choice in `localStorage`
+- `src/App.css`: styles, with the light and dark colours as CSS variables at the top
 
 ## Adding a separate page
 
@@ -35,41 +52,3 @@ To add another one, make a new folder with an `index.html` in it.
 - `/riceey/licenses/`: open source acknowledgements
 
 Screenshots in `assets/screens/` are resized copies of the Riceey repo's framed App Store screenshots.
-
-## React-app instruction
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-

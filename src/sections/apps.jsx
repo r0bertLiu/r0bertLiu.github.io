@@ -1,18 +1,13 @@
-import React from 'react';
-import SectionTemplate from '../components/sectionTemplate';
 import { Row, Col, Card } from 'react-bootstrap';
+import SectionTemplate from '../components/sectionTemplate';
 
-class Apps extends React.Component {
-  renderLeftSection() {
-    return <h1>Apps</h1>;
-  }
-
-  renderightSection() {
-    return (
+function Apps() {
+  return (
+    <SectionTemplate left={<h1>Apps</h1>}>
       <Row xs={1}>
         <Col className="cardCol">
           <Card className="myCard appCard">
-            <Row className="no-gutters">
+            <Row className="g-0">
               <Col md={7}>
                 <Card.Body className="appCardBody">
                   <div className="appHeader">
@@ -42,14 +37,8 @@ class Apps extends React.Component {
           </Card>
         </Col>
       </Row>
-    );
-  }
-
-  render() {
-    return (
-      <SectionTemplate leftsection={this.renderLeftSection()} rightsection={this.renderightSection()} />
-    );
-  }
+    </SectionTemplate>
+  );
 }
 
 export default Apps;

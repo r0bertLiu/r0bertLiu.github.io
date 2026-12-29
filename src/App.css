@@ -1,5 +1,76 @@
+/*********************** theme ***********************/
+
+/* useTheme.js sets data-bs-theme on <html> */
+:root,
+[data-bs-theme="light"] {
+  --bg-1: rgb(255, 255, 255);
+  --bg-2: rgb(248, 248, 248);
+  --text: black;
+  --welcome: black;
+  --nav-bg: rgb(248, 249, 250);
+  --nav-border: rgb(200, 200, 200);
+  --nav-rgb: 0, 0, 0;
+  --nav-brand: rgba(0, 0, 0, 0.9);
+  --card-bg: rgb(255, 255, 255);
+  --card-border: rgb(200, 200, 200);
+  --card-shadow: grey;
+  --card-footer-bg: rgba(0, 0, 0, 0.03);
+  --card-footer-border: rgba(0, 0, 0, 0.125);
+  --badge: #b8520a;
+  --bs-link-color-rgb: 0, 123, 255;
+  --bs-link-hover-color-rgb: 0, 86, 179;
+}
+
+[data-bs-theme="dark"] {
+  --bg-1: rgb(39, 41, 53);
+  --bg-2: rgb(35, 37, 47);
+  --text: white;
+  --welcome: #6ee1f5;
+  --nav-bg: rgb(52, 58, 64);
+  --nav-border: rgb(100, 100, 100);
+  --nav-rgb: 255, 255, 255;
+  --nav-brand: white;
+  --card-bg: rgb(52, 58, 64);
+  --card-border: rgb(100, 100, 100);
+  --card-shadow: black;
+  --card-footer-bg: rgb(44, 50, 56);
+  --card-footer-border: rgb(100, 100, 100);
+  --badge: #ff9a4d;
+  --bs-link-color-rgb: 110, 225, 245;
+  --bs-link-hover-color-rgb: 110, 225, 245;
+}
+
+/**************** Bootstrap 5 overrides ****************/
+
 html {
   scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-1);
+}
+
+/* :where() keeps these weaker than Bootstrap's classes such as .nav-link */
+a {
+  text-decoration: none;
+}
+
+a:where(:hover) {
+  text-decoration: underline;
+}
+
+small {
+  font-size: 80%;
+}
+
+.row:not(.g-0) {
+  --bs-gutter-x: 30px;
+}
+
+@media (min-width: 1400px) {
+  .container {
+    max-width: 1140px;
+  }
 }
 
 ul {
@@ -109,12 +180,24 @@ h1 {
   font-size: 1rem;
 }
 
-.navbarBorder-light {
-  border-bottom: 1px solid  rgb(200, 200, 200);
+.siteNav.navbar {
+  --bs-navbar-padding-x: 1rem;
+  --bs-navbar-color: rgba(var(--nav-rgb), 0.5);
+  --bs-navbar-hover-color: rgba(var(--nav-rgb), 0.7);
+  --bs-navbar-active-color: rgba(var(--nav-rgb), 0.9);
+  --bs-navbar-brand-color: var(--nav-brand);
+  --bs-navbar-brand-hover-color: var(--nav-brand);
+  --bs-navbar-toggler-border-color: rgba(var(--nav-rgb), 0.1);
+  --bs-navbar-toggler-border-radius: 0.25rem;
+  background-color: var(--nav-bg);
+  border-bottom: 1px solid var(--nav-border);
 }
 
-.navbarBorder-dark {
-  border-bottom: 1px solid  rgb(100, 100, 100);
+@media (max-width: 767.98px) {
+  .siteNav > .container {
+    padding-right: 0;
+    padding-left: 0;
+  }
 }
 
 .navBrand {
@@ -129,31 +212,13 @@ h1 {
 }
 
 .bgClass1 {
-  background-color: rgb(255, 255, 255);
-  color:black;
+  background-color: var(--bg-1);
+  color: var(--text);
 }
 
 .bgClass2 {
-  background-color: rgb(248, 248, 248);
-  color:black;
-}
-
-.DarkbgClass1 {
-  background-color: rgb(39, 41, 53);
-  color:white;
-}
-
-.DarkbgClass2 {
-  background-color: rgb(35, 37, 47);
-  color:white;
-}
-
-.col {
-  position: relative;
-  width: 100%;
-  min-height: 1px;
-  padding-right: 15px;
-  padding-left: 15px;
+  background-color: var(--bg-2);
+  color: var(--text);
 }
 
 
@@ -172,13 +237,9 @@ h1 {
   position: relative;
   display: flex;
   line-height: 1;
-  color:black;
+  color: var(--welcome);
   font-size: 2.5em;
   font-family: Raleway, sans-serif;
-}
-
-.animationTextDarkMode{
-  color:#6ee1f5;
 }
 
 .animationText span {
@@ -193,7 +254,7 @@ h1 {
   width: 2px;
   height: 100%;
   left: 50%;
-  background:black;
+  background: var(--text);
   opacity: 0;
   transform: scale(0);
   animation: toLeft 1.5s cubic-bezier(0.7, -0.6, 0.3, 1.5) forwards;
@@ -205,7 +266,7 @@ h1 {
   width: 2px;
   height: 100%;
   right: 50%;
-  background:black;
+  background: var(--text);
   opacity: 0;
   transform: scale(0);
   animation: toRight 1.5s cubic-bezier(0.7, -0.6, 0.3, 1.5) forwards;
@@ -266,25 +327,22 @@ h1 {
 }
 
 .myCard {
-  background-color: rgb(255, 255, 255);
-  border:1px solid  rgb(200, 200, 200);
-  box-shadow: 10px 10px 30px -10px grey;
+  --bs-card-spacer-x: 1.25rem;
+  --bs-card-spacer-y: 1.25rem;
+  --bs-card-title-spacer-y: 0.75rem;
+  --bs-card-cap-padding-x: 1.25rem;
+  --bs-card-cap-padding-y: 0.75rem;
+  --bs-card-cap-bg: var(--card-footer-bg);
+  --bs-card-border-radius: 0.25rem;
+  --bs-card-inner-border-radius: calc(0.25rem - 1px);
+  color: inherit;
+  background-color: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 10px 10px 30px -10px var(--card-shadow);
 }
 
-/* .myCard:hover {
-  box-shadow: 10px 10px 15px -10px rgb(100, 100, 100);
-} */
-
-.myCardDarkMode {
-  background-color: rgb(52, 58, 64);
-  border:1px solid  rgb(100, 100, 100);
-  box-shadow: 10px 10px 30px -10px black;
-
-}
-
-.card-footerDarkMode {
-  background-color: rgb(44, 50, 56);
-  border-top:1px solid  rgb(100, 100, 100);
+.myCard .card-footer {
+  border-top: 1px solid var(--card-footer-border);
 }
 
 .responsiveImg {
@@ -314,12 +372,8 @@ footer {
 }
 
 /*********************** icon ***********************/
-.myIcon{
-  color: black;
-}
-
-.myIconDarkMode{
-  color: white;
+.myIcon {
+  color: var(--text);
 }
 
 .large-icon {
@@ -378,13 +432,9 @@ footer {
   padding: 0.1rem 0.6rem;
   border-radius: 999px;
   background: rgba(247, 129, 44, 0.15);
-  color: #b8520a;
+  color: var(--badge);
   font-size: 0.8rem;
   font-weight: 600;
-}
-
-.myCardDarkMode .appBadge {
-  color: #ff9a4d;
 }
 
 .appTagline {
@@ -429,7 +479,7 @@ a.appButton:hover {
   align-items: flex-end;
   justify-content: center;
   gap: 0.75rem;
-  padding: 1.5rem 1rem 0;
+  padding: 1.5rem 0 0;
   background: linear-gradient(180deg, #fff6ec 0%, #fde7d0 100%);
   overflow: hidden;
 }

@@ -1,19 +1,16 @@
-import React from 'react';
 import SectionTemplate from '../components/sectionTemplate';
 
-class About extends React.Component {
-  renderLeftSection() {
-    return (
-      <div id ="profile">
-        <img src="/img/Avatar.jpg" alt="Avatar"></img>
-        <h2>Yubai/Robert Liu</h2>
-        <h3>iOS Developer</h3>
-      </div>
-    );
-  }
-
-  renderightSection() {
-    return (
+function About() {
+  return (
+    <SectionTemplate
+      left={
+        <div id="profile">
+          <img src="/img/Avatar.jpg" alt="Avatar" />
+          <h2>Yubai/Robert Liu</h2>
+          <h3>iOS Developer</h3>
+        </div>
+      }
+    >
       <div id="profileText">
         <h1>About</h1>
         <div>
@@ -23,14 +20,8 @@ class About extends React.Component {
           next-generation mobile applications through agile, collaborative teamwork across the software development life cycle.
         </div>
       </div>
-    );
-  }
-
-  render() {
-    return (
-      <SectionTemplate leftsection={this.renderLeftSection()} rightsection={this.renderightSection()} />
-    );
-  }
+    </SectionTemplate>
+  );
 }
 
 export default About;
