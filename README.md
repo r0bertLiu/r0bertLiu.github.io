@@ -1,6 +1,6 @@
 # r0bertLiu|Portfolio
 
-My portfolio, live at https://r0bertliu.github.io/
+My portfolio, live at https://r0bertliu.com/
 
 Built with React 19, react-bootstrap (Bootstrap 5.3) and Vite. Features: dark mode, responsive layout, scroll navigation, CSS animated text.
 
@@ -36,7 +36,7 @@ Merge into `dev` first and run `npm run deploy` from `dev`. Each deploy replaces
 ## Adding a separate page
 
 Everything in `public/` is copied as is into the build, so a page at
-`https://r0bertliu.github.io/riceey/` is just `public/riceey/index.html`.
+`https://r0bertliu.com/riceey/` is just `public/riceey/index.html`.
 To add another one, make a new folder with an `index.html` in it.
 
 - URLs are case sensitive; prefer lowercase folder names.

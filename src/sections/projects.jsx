@@ -40,7 +40,7 @@ const PROJECTS = [
     image: '/img/mini-game.jpg',
     text:
       'A simple Hangman little game write with raw JS. Welcome to have a try~',
-    link: 'https://r0bertliu.github.io/HangMan/',
+    link: 'https://r0bertliu.com/HangMan/',
     linkText: 'Play it now!',
   },
   {

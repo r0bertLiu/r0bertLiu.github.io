@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "homepage": "https://r0bertliu.github.io/",
+  "homepage": "https://r0bertliu.com/",
   "engines": {
     "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
   },
