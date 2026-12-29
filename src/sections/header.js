@@ -128,6 +128,7 @@ class Header extends React.Component {
               <Nav.Link href="#" eventKey="home">Home</Nav.Link>
               <Nav.Link href="#" eventKey="about">About</Nav.Link>
               <Nav.Link href="#" eventKey="experience">Experience</Nav.Link>
+              <Nav.Link href="#" eventKey="apps">Apps</Nav.Link>
               <Nav.Link href="#" eventKey="projects">Projects</Nav.Link>
               <Nav.Link href="#" eventKey="education">Education</Nav.Link>
               <Nav.Link href="#" eventKey="contact">Contact</Nav.Link>

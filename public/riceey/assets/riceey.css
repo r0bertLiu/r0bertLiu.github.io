@@ -105,7 +105,6 @@ section + section { border-top: 1px solid var(--line); }
 h2 { font-size: 1.75rem; line-height: 1.25; margin: 0 0 1rem; color: var(--brown); letter-spacing: -0.01em; }
 h3 { font-size: 1.1rem; margin: 1.75rem 0 0.4rem; }
 .lead { font-size: 1.15rem; }
-.story p { white-space: pre-line; }
 
 .shots {
   display: grid;
@@ -191,3 +190,49 @@ th, td { text-align: left; padding: 0.5rem 0.6rem; border-bottom: 1px solid var(
 }
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-bottom: 0.5rem; }
 .site-footer a { color: var(--muted); }
+
+/* Story: an intro, the kitchen lines as a handwritten recipe note, then the closing line.
+   Text comes from docs/marketing/copy.md in the Riceey repo. */
+.story-card {
+  max-width: 46rem;
+  margin: 0 auto;
+  text-align: center;
+}
+.story-intro { font-size: 1.2rem; margin: 0 0 1.5rem; }
+.story-note {
+  position: relative;
+  margin: 0 auto 1.75rem;
+  padding: 1.6rem 2rem;
+  width: fit-content;
+  max-width: 100%;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgba(94, 36, 18, 0.12);
+  transform: rotate(-1.2deg);
+}
+.story-note::before {
+  /* a strip of tape */
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 90px;
+  height: 24px;
+  transform: translateX(-50%) rotate(2deg);
+  background: rgba(247, 129, 44, 0.35);
+  border-radius: 3px;
+}
+.story-note p {
+  margin: 0;
+  font-family: 'Bradley Hand', 'Segoe Print', 'Kaiti SC', 'STKaiti', 'KaiTi', cursive;
+  font-size: 1.3rem;
+  line-height: 2.2rem;
+  color: var(--brown);
+}
+.story-close { font-size: 1.2rem; margin: 0; }
+.story-note p + p { margin-top: 0.4rem; }
+@media (max-width: 560px) {
+  .story-note { padding: 1.3rem 1.2rem; }
+  .story-note p { font-size: 1.12rem; line-height: 1.8rem; }
+}

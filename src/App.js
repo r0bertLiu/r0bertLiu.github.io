@@ -5,6 +5,7 @@ import Header from './sections/header';
 import Home from './sections/home';
 import About from './sections/about';
 import Experience from './sections/experience';
+import Apps from './sections/apps';
 import Projects from './sections/projects';
 import Education from './sections/education';
 import Contact from './sections/contact';
@@ -17,10 +18,11 @@ function App() {
       <section id="home" className="mySection bgClass1"><Home/></section>
       <section id="about" className="mySection bgClass2"><About/></section>
       <section id="experience" className="mySection bgClass1"><Experience/></section>
-      <section id="projects" className="mySection bgClass2"><Projects/></section>
-      <section id="education" className="mySection bgClass1"><Education/></section>
-      <section id="contact" className="mySection bgClass2"><Contact/></section>
-      <div className="bgClass1"><Footer/></div> 
+      <section id="apps" className="mySection bgClass2"><Apps/></section>
+      <section id="projects" className="mySection bgClass1"><Projects/></section>
+      <section id="education" className="mySection bgClass2"><Education/></section>
+      <section id="contact" className="mySection bgClass1"><Contact/></section>
+      <div className="bgClass2"><Footer/></div> 
     </>
   );
 }

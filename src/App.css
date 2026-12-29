@@ -344,3 +344,108 @@ footer {
   margin: 5px; /* Optional margin for spacing between divs */
   box-sizing: border-box; /* Include padding and border in the width calculation */
 }
+/********************** Apps **********************/
+
+.appCard {
+  overflow: hidden;
+}
+
+.appCardBody {
+  padding: 1.75rem;
+}
+
+.appHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.appIcon {
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  border-radius: 16px;
+}
+
+.appName {
+  font-size: 1.6rem;
+  margin-bottom: 0.25rem;
+}
+
+.appBadge {
+  display: inline-block;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(247, 129, 44, 0.15);
+  color: #b8520a;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.myCardDarkMode .appBadge {
+  color: #ff9a4d;
+}
+
+.appTagline {
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.appFeatures {
+  padding-left: 1.2rem;
+  margin-bottom: 1.5rem;
+}
+
+.appFeatures li {
+  margin-bottom: 0.3rem;
+}
+
+.appLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+a.appButton {
+  padding: 0.45rem 1.1rem;
+  border-radius: 999px;
+  background: #f7812c;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+a.appButton:hover {
+  background: #e06f1c;
+  color: white;
+  text-decoration: none;
+}
+
+/* screenshots on the brand cream, in light and dark mode */
+.appShots {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 1.5rem 1rem 0;
+  background: linear-gradient(180deg, #fff6ec 0%, #fde7d0 100%);
+  overflow: hidden;
+}
+
+@media (max-width: 767px) {
+  .appShots { max-height: 300px; }
+}
+
+.appShots img {
+  width: 44%;
+  height: auto;
+  border-radius: 12px 12px 0 0;
+  box-shadow: 0 6px 18px rgba(94, 36, 18, 0.18);
+  align-self: flex-start;
+}
+
+.appShots img + img {
+  margin-top: 2rem;
+}
